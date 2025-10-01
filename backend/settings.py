@@ -10,12 +10,12 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "False") == "True"
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
-    "tuprojecto.onrender.com",
+    "tarea-backend-ssse.onrender.com",  # 👈 cambia por tu dominio real en Render
 ]
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
-    "https://tuprojecto.netlify.app",
+    "https://tuprojecto.netlify.app",  # 👈 cambia si usas otro frontend
 ]
 
 INSTALLED_APPS = [
@@ -27,7 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "corsheaders",
-    "registros",
+    "registros",  # tu app
 ]
 
 MIDDLEWARE = [
@@ -60,12 +60,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "backend.wsgi.application"
 
+# ⚡ Configuración de base de datos
 DATABASES = {
     "default": dj_database_url.config(
-        default=os.environ.get(
-            "DATABASE_URL",
-            "postgresql://gastos_user:1234@localhost:5432/gastos_db"  # fallback local
-        ),
+        default="postgresql://gastos_db_lnuw_user:LxqPYk07oU6os8tcWWuNLsIsCiSzLAsb@dpg-d3e86h33fgac73ft3p60-a/gastos_db_lnuw",
         conn_max_age=600,
         ssl_require=True
     )
